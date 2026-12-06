@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0ff">
+<title>A Little Lavender Birthday Surprise</title>
+<style>
+:root{--bg:#F7F0FF;--lav:#DCC6F5;--deep:#7952A3;--dark:#4C3565;--pink:#F4DDF1;--white:#FFFCFF;--muted:#8C78A2}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#fbf7ff,#f2e7ff);color:var(--dark);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+button{border:0;border-radius:22px;padding:13px 18px;background:var(--deep);color:white;font-size:15px;cursor:pointer;font-family:inherit}
+button.secondary{background:var(--pink);color:var(--dark);border:1px solid #e7cbed}
+button:active{transform:scale(.98)}
+header{text-align:center;padding:30px 16px 12px}
+header .ornament{font-size:26px;color:#b18ad5}
+h1{font-size:clamp(25px,6vw,38px);margin:8px 0;color:var(--deep)}
+header p{margin:8px auto;color:var(--muted);max-width:500px}
+main{width:min(100% - 28px,720px);margin:0 auto 40px}
+.panel{display:none;background:rgba(255,252,255,.94);border:1px solid #eadcf7;border-radius:26px;padding:22px 18px;box-shadow:0 12px 35px #7952a31a;margin:14px 0}
+.panel.active{display:block}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.menu-btn{min-height:112px;background:var(--white);color:var(--dark);border:1px solid #eadcf7;box-shadow:0 5px 16px #7952a314;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.menu-btn span{font-size:27px}
+h2{text-align:center;color:var(--deep);margin:4px 0 18px;font-size:25px}
+.back{margin-bottom:16px}
+.message{white-space:pre-wrap;line-height:1.75;font-size:15.5px;max-height:62vh;overflow:auto;padding:4px 3px}
+.photo-wrap{text-align:center}
+#photo{width:100%;max-height:58vh;object-fit:contain;border-radius:18px;background:#f8f2fc}
+.photo-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.small-note{font:13px Arial,sans-serif;color:var(--muted);text-align:center}
+audio{width:100%;margin:12px 0}
+.bouquet{width:100%;height:340px;display:block;background:linear-gradient(#fffaff,#f7efff);border-radius:18px}
+#video{width:100%;border-radius:16px;background:#21172b;max-height:65vh}
+.cake-area{text-align:center;padding:20px 0}
+.cake{position:relative;width:220px;height:130px;margin:55px auto 25px;background:#b58bd6;border-radius:18px 18px 24px 24px;box-shadow:inset 0 -14px #9c70c3}
+.cake:before{content:"";position:absolute;left:0;right:0;top:-14px;height:30px;border-radius:50%;background:#f7dff1}
+.cake:after{content:"";position:absolute;left:20px;right:20px;top:10px;height:24px;border-radius:50%;background:#f4d9ef}
+.candle{position:absolute;z-index:2;left:calc(50% - 5px);top:-67px;width:10px;height:55px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 7px,#d7b4ef 7px 14px)}
+.flame{position:absolute;left:-5px;top:-22px;width:20px;height:25px;background:#ffbd59;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 18px #ffce74}
+.flame.off{display:none}
+#wishText{min-height:28px;color:var(--deep);font-size:17px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 30px}
+@media(max-width:390px){.home-grid{grid-template-columns:1fr}.menu-btn{min-height:80px;flex-direction:row}.message{font-size:14.5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ornament">✿ ♡ ✿</div>
+  <h1>A Little Lavender Birthday Surprise</h1>
+  <p>A little something made with love, just for you babyyy 💜</p>
+</header>
+<main>
+<section id="home" class="panel active">
+  <h2>Choose your surprise, babyyy ♡</h2>
+  <div class="home-grid">
+    <button class="menu-btn" onclick="showSection('letter')"><span>💌</span>Love Letter</button>
+    <button class="menu-btn" onclick="showSection('photos')"><span>📸</span>Our Photo Memories</button>
+    <button class="menu-btn" onclick="showSection('birthday')"><span>🎂</span>Your 18th Birthday Message</button>
+    <button class="menu-btn" onclick="showSection('bouquet')"><span>💐</span>A Bouquet for You</button>
+    <button class="menu-btn" onclick="showSection('cake')"><span>🕯️</span>Make a Birthday Wish</button>
+    <button class="menu-btn" onclick="showSection('video')"><span>🎞️</span>Special Video</button>
+  </div>
+</section>
+
+<section id="letter" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>For my babiiii 💜</h2>
+  <div class="message">My babiiii,
+
+babiiii kooo, first of all, sorry poo kung ngayon lang po ako nakapag-reply sa ginawa mo. I know na pinag-effortan mo talaga yun and it probably took you a lot of time para matapos lahat. Hindi naman po sa hindi ko siya na-appreciate, gusto ko lang din po talaga na basahin nang maayos lahat and isipin kung ano po yung magandang I reply ko sa'yo. Ayoko rin naman na basta ko lang replyan yung ginawa mo po sakin eh. I wanted you to know na nabasa ko lahat and I really appreciate every single part of it. And of course may ginagawa po akong surprise blehhh.
+Honestly, hindi ko po alam kung saan ako magsisimula kasi ang dami kong gustong sabihin. Sobrang na appreciate ko po lahat ng yun at hindi ko din po sya ni expect talaga. habang binabasa ko po lahat, naiyak talaga ako:( especially knowing na pinag effortan mo talaga sya at grabe yung time na binuhos mo para lang po magawa yun. Like as in babii hindi ko po inexpect na gagawan mo ako ng ganun:( thankyouuuuusooomuchhhhh babyyy koooo and seeing our memories written in every chapter made me realize kung gaano na talaga kalayo yung narating natin. Parang kailan lang nung nagsimula us mag-usap, tapos ngayon grabe dami na nating memories na pwede balikan. Thank you so much, My love. I hope you know na super special nya sa’kin kase first time ko po maka receive ng ganito and I promise na I'll keep this forever.
+Dun sa first parts, naalala ko tuloy kung paano tayo nagsimula🙈 like imagine super random nang pagkakilala natin na hindi natin ni expect na magiging ganito tayo sa Isa't isa. Ang kyutt lang natin Lalo na yung mga random na kwentuhan natin, kulitan, calls, and all those little things na naging part na ng everyday life natin. Hindi ko rin naman ni expect na yung nakilala ko lang sa online ay magiging girlfriend ko pala hehehe🙈 Ang funny lang isipin na dati mag kalaro lang tayo, tapos ngayon ughhh ughhhh na charrrr BWHHAHAAHHAHAHAHAHAHAHAHAHAHAHAHAHSHSHAHAHAHAHAHAHAHAHAHAHA.
+Katulad nga po ng sinabi mo nung October 2025, kung kailan nagsimula ang lahat. Then November 3, nung nagsimula akong manligaw sayo. Parang dati lang sobrang kinakabahan ako na umamin sayo and now walang hiya na HAHAHAHAHAHAHAHHAHAHAHAHAHAHAHAHAHAH. Thank you for giving me a chance babiii para iparamdam ko sayo yung love ko and pakita yung effort na kaya kong ibigay, maybe it's not perfect and maraming flaws but still thankyouuuuu for that babyyy. And of course, January 17, 2026. Our first meeting babyy and the day na naging tayo hehehe🙈 Hinding hindi ko makakalimutan yung araw nayan hehehe. Kase nmn diba Imagine, after all those conversations and video calls, finally nakita na natin yung isa't isa in person hehehehe and ur so kyuttt talagaa ba soo soo soo sooo prettyyyy ng baby ko🙈🙈🙈 like Iba talaga yung feeling na kasama kita sa personal kesa sa screen lang kita nakikita. I'm reallyyyy reallyyyy happyyyy na nangyari 'yon and I'm happy na ikaw yung kasama ko sa first experience ko dun heheheh.
+And about nmn po nung December 6, Your always welcome my loveee. It's your special day and deserve mo po na maranasan yun you don't need to thank me for that babyy kase you deserve that hmm? actually kulang pa nga po yan eh, malayo ako and yun lang kaya kong gawin I'm sorryyyy, my lovee. Pag nandito kana I'll double the effort babyyy hehehehe. I promise na I will make your birthday feel a little special hehe.
+Dun nmn po sa part about LDR yeahh super hirap nga po ng situation natin sometimes. Well kasee hindi naman po talaga madali na malayo tayo sa Isa't Isa. There are times na gusto din po kitang makita or mayakap:( pero yung nga po wala tayong magawa:( kase we're so far:( kaya let's wait nlng po hanggang magkita tayo hehe. Malapit na babyyy hehe makakapag kwentuhan na tayo nang magkasama hehe, makakapag kulitan at…. HAHAHAHAHAHAHAHAHAHAHAHAHAHAHAHHAHAAHHAHA kaya let's wait nlng po muna babyy ko hmm? mwuahhhhh
+And I won't lie din baby, may times din po na napapagod din po ako. Katulad po nung sayo pag may misunderstandings tayo or kapag hindi natin agad maintindihan yung isa't isa o minsan nmn po kahit simpleng bagay lang pero lumalaki nga po dahil hindi natin napagu-usapan nang ayos. May times din nga po na nag sasabay mood swings natin at pareho tayong emotional, kaya ang ending mas lalong lumalala and sometimes, pride gets in the way din talaga kaya nahihirapan po tayo and lalo na Ikaw kaya I'm really sorry po babyyy ko:(
+And opoo, babii koo. I'm sorry po if may times na parang nakakalimutan ko na partner kita:( I really didn't mean it babyy koo. I know po na hindi tayo mag kalaban sa problem na nararanasan natin na dapat po ay pareho natin syang ayusin na mag kasama:( pero yun nga po hindi ko po napipigilan minsan kaya I'm really sorryy babyy ko:( I'm doing it nmn po pero Minsan po ay yun nga po nakakalimutan ko po at nauuna na yung reaction ko:( I'll try harder po na intindihin ka baby. Para po hindi na us mag ka misunderstanding at hindi po tayo mahirapan pareho. I will understand you more babyy and I want to be the best partner po for you babyy. And wag Ikaw nag alala babyy hmm? hindi po tayo dadating sa point na mas pipiliin natin yung problema kesa satin hmm? siguro may part lang po na po mahihirapan po ako o Ikaw pero we well still choose each other hmm? kase I'll do that babyy lagi po kitang pipiliin hmm? Iloveeeyouuuuuuuuusooooomuchhhhhhh poooo babyyyyyy kooo.
+I'm sorryyy rin po sa mga times na hindi po ako nagiging okay na girlfriend sa'yo:( I'm sorryyy po kase may mga pagkakataong hindi po kita naiintindihan agad:( na mas na uuna yung pagiging emotional ko:( at kung minsan po ay may mga nasasabi ako at nagagawa na nakakasakit sa'yo:( I know po na may mga bagay din akong kailangan baguhin sa sarili ko. Hindi po ako mangangako na magiging perfect ako after this, pero I really want to improve, babyy. Gusto kon pong mas matuto kung paano Ikaw intindihin, paano mas makinig sa'yo, and paano iparamdam sa'yo na importante din yung feelings mo po. Ayoko na pong ikaw lang yung laging nag-aadjust or nag-e-effort para maging okay tayo. I want you to feel na may girlfriend ka din po na willing gawin yung mga bagay na ginagawa mo para sa akin. I will double the effort babyy hmm?
+And babyy Ikaw din po hmm? I hope you know po na pwede po ikaw na mag sabi sakin hmm? sabihin mo lang po sakin kung may bagay pa po Ikaw na hindi nagugustuhan sakin or may bagay na nasasaktan ka hmm? wag mo pong sarilihin lahat hmm? I want to know ur side din hmm? kahit minsan po ay mahirap sabihin but still try it hmm?. Mas okay po na pag-usapan natin kaysa hinahayaan lang natin na ganun ganun lang yung prob hmm? We both have things to learn, and I hope we don't get tired of learning them together.
+Thankyouuuu rin po kasi kahit hindi ako madaling intindihin minsan, r still here and you still trying to understand me. Thankyouuuu for ur patience, sa reassurance, sa efforts, and sa lahat ng little things na ginagawa mo po sakin. Baka hindi ko po nasasabi, pero I see everything hmm? And I reallyyy reallyyy appreciate you more than you think babyyy. And I hope na nararamdaman mo po na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal na mahal poooo kita babiii kooo.
+About naman sa po sa pag punta mo dito sa december, I really hope na matuloy po yung plano natin butt I guess tuloy na tuloy na tuloy na sya babyyyy heheheheh. Super excitedddd na po akong makita ikaww and makasama ikaw ulit hehehehe. Gustong gusto ko na po ulit na mayakap Ikaw yung matagal nmn this time hehe. Tas I want na mag picture ulit tayo nang marami na marami na marami hehehehehe habang nag kukulitan o nag kwkwnetuhan hehehe, and just enjoy each other's company🙈🙈🙈 Kahit wala tayong masyadong gawin, okay lang sa akin hehehe. Basta Ikaw po kasama ko, I'm happy na. Hindi naman po important na bongga yung dates natin or gumastos tayo nang malaki. Gusto ko lang po ay magkaroon tayo ng time na magkasama na hehehe.
+And if ever man na hindi matuloy, pepe feel ko tuloy na yan sya HAHHAHAHAHAHAHAA. Pero I hope na magkaroon pa po tayo ng maraming chances na magkita pa heheheh. Yung part na hindi na natin need magbilang ng days or maghintay nang matagal para lang mayakap ang isa't isa hehehhe.
+I also want you to know na gustong gustonggg gustooo ko na Ikaw yung makasama ko sa future🙈🙈🙈 Gusto kong makita kang maabot yung mga pangarap mo and be there para suportahan Ikaw hehehe. Gusto kong maging proud sa'yo sa lahat ng achievements mo, kahit yung mga simpleng bagay na para sa'yo maliit lang pero alam kong pinag-effortan mo po. Kapag nahihirapan ka naman, gusto kong ako yung taong pwede mong Sandakan at tawagin hehehe. I want to see you grow and become the person you want to be. And habang ginagawa mo 'yon, sana pareho rin tayong naggo-grow and natututo kung paano maging better para sa sarili natin and for each other.
+Hindi ko alam kung ano mangyayari sa future natin, and I know na marami pa potayong pagdadaanan katulad ng sinabi mo. Hindi din po naman na sa lahat ng araw magiging masaya and hindi rin naman mawawala lahat ng problems natin just because mahal natin ang isa't isa. Pero gusto kong malaman mo po na seryoso ako sa atin. Hindi kita tinitingnan as someone na makakasama ko lang for a short time. like legit babyyy I want you until the end babyy gusto ko Ikaw lang hanggang dulo babyy ayaw kona po sa iba. Gusto ko pang mas makilala ka nang mas mabuti, malaman yung mga bagay na hindi ko pa alam tungkol sa'yo, like yung pag nakasama na kita sa personal hehe and of to experience more things with you. Gusto kong malaman at makita lahat ng versions mo, yung hindi mo pinipigilan sarili mo na ipakita yun kase ur comfy na ilbas yun. I just want you forever babyyy.
+I want us to experience more birthdays, more monthsaries, more anniversaries, and more simple days together babyy. Gusto ko yung kahit ordinary day lang, may memories pa rin tayong nabubuo hehhe. Gusto kong dumating yung time na hindi na natin kailangang magpaalam after a few hours of being together. Yung pwede na tayong magkita without worrying too much about the distance. I know hindi pa natin alam kung kailan mangyayari 'yon, pero sana dumating din tayo sa point na 'yon hehehehe.
+And babiii koo, thankyouuuuuu for making me feel loved. Thankyouuuuuu for being part of my life and for giving me memories na hinding hindi ko makakalimutan. Thankyouuuuuu for staying, for trying, and for choosing me kahit may times na hindi madali. I hope you also know na I'm so happyyy na nakilala kita at Ikaw yung girlfriend ko ngayon. I'm sooo soooo grateful babyyyy. I'm thankful din na I got to experience this kind of love with you. Maybe hindi Ikaw yung first ko, but babyy I promise na you will be my last and I really want to take care of what we have.
+Happy 10th monthsary, my babiiii kooo! Sorryyyy po ulit dahil na late sya hehe. Naisip ko po kase na since late na sya and may balak din nmn po akong gawin sayo so isabay ko nlng din po sya para at least may effort din po yung pag reply ko sa ginawa mo hehe. Ten months na tayo, and mag e-eleven na hehe I'm really really happy na umabot tayo ng ganito katagal. Ang dami na nating pinagdaanan in just ten months, and I know marami pa tayong mae-experience together. I'm proud of us kasi kahit may times na hindi tayo okay, nandito pa rin tayo and we're still trying. Sana marami pa po tayong monthsaries and anniversaries na ice-celebrate hehehehe. I hope na balang araw, mababalikan natin lahat ng 'to and matatawa na lang tayo sa mga times na sobrang miss na miss natin ang isa't isa at calls lang muna ang way para magkita us.
+If I could go back din to the day we first met, I would still want to meet you too, babyyy. I would still want to get to know you, spend time with you, and court you again. Hindi ko man alam kung ano pa yung mga mangyayari sa atin, pero I hope po na sa mga susunod na chapters ng buhay natin, kasama pa rin natin ang isa't isa at hindi mag bago kung anong meron satin ngayon.
+I don't need us to have a perfect relationship, my lovee. Gusto ko lang yung pareho tayong masaya, comfortable, and safe with each other. Yung kaya nating sabihin kung ano man yung nararamdaman natin without being afraid na hindi tayo maiintindihan. I know I failed you many times sa ganun and I'm still trying to fix it pero I want us na pumunta na sagnun part kase hindi ko din po kaya na nakikita Ikaw na ganun:( I'm sorryyyyy babyyy kooo. Yung kahit may problems po tayo, hindi natin nakakalimutang mahal natin ang isa't isa. I want us to keep choosing each other, not just when things are easy, but also when things get difficult.
+Thankyouuuuuu ulit sa ginawa mo, babiii. Hindi ko man kayang pantayan yung haba ng ginawa mo, and maybe the effort din and thankyouuuuuuuu sooooooomuchhhhh babyy kooo. I hope na kahit through this message, maiparamdam ko kung gaano ko siya na-appreciate and kung gaano kita kamahal. You made me feel special through those twelve pages, and I hope I made you feel special through this message too. kahit late kona po na replyan heheh sorryyyyy babyyyy.
+Ten months down, and marami pa sana tayong months and years na pagsasamahan. More memories, more pictures, more dates, more hugs, more kisses, more kwentuhan, and more chances to be with each other. Sana hindi tayo magsawang piliin ang isa't isa.
+Iloveeeeeeeyouuuuuuusooooomuchhhhhhh, my babiiii. I'm reallyyyy happyyyy na ikaw yung minamahal ko, ikaw yung kasama ko ngayon. Here's to more chapters of us. Happyyyyy 10th monthsary ulit, my loveee! I'm sorryyyyy po ulit kase na late po reply ko babyyyyy hehehehhe iloveeeeeeeeeeyouuuuuuuuuusoooooooomuchhhhhhh pooooo 😚 😚 😚 😚 😚 😚 😚 😚
+
+Always yours,
+babyyy koo</div>
+</section>
+
+<section id="photos" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>Our Photo Memories 📸</h2>
+  <div class="photo-wrap">
+    <img id="photo" src="photos/photos/1.jpg" alt="Our memory">
+    <p id="photoCount" class="small-note">Memory 1 of 33</p>
+    <div class="photo-controls">
+      <button class="secondary" onclick="changePhoto(-1)">❮ Previous</button>
+      <button class="secondary" onclick="changePhoto(1)">Next ❯</button>
+    </div>
+    <audio id="memoryAudio" controls loop preload="none"><source src="music/song.mp3" type="audio/mpeg"></audio>
+    <div class="photo-controls">
+      <button onclick="playAudio('memoryAudio')">▶ Play Song</button>
+      <button class="secondary" onclick="pauseAudio('memoryAudio')">Ⅱ Pause Song</button>
+      <button class="secondary" onclick="stopAudio('memoryAudio')">■ Stop Song</button>
+    </div>
+    <p class="small-note">If the song doesn't start automatically, tap Play Song.</p>
+  </div>
+</section>
+
+<section id="birthday" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>Happy 18th Birthday, babiiii! 🎂</h2>
+  <div class="message">happy 18th birthdayyyy, babiiii!! finally, 18 ka naaa! yieeeee legal age na sya another year added to your life and another chapter to look forward to. i hope you enjoy your special day and make the most out of it because you genuinely deserve all the happiness and good things life has to offer. i hope today makes you feel extra special and reminds you how much you are loved and appreciated by the people around you.
+
+honestly, wala na rin po ako masyadong masabi pa since halos lahat naman ng gusto kong sabihin sa'yo ay nasabi ko na sa unang message ko, but i still want to greet you properly and remind you of a few things. i'm really wishing you nothing but the best in life. sana mas marami pang blessings, opportunities, achievements, and beautiful experiences ang dumating sa'yo. i hope you get to experience the things you've always wanted, achieve the goals you've been working hard for, and reach the dreams you've been quietly praying for.
+
+as you enter this new chapter of your life, i hope you continue to grow and become the person you aspire to be. i know that life won't always be easy, and there will be times when things don't go according to your plans, but i hope you never lose the courage to keep trying. always remember na hindi mo kailangang madaliin ang lahat. take your time, enjoy the process, learn from your experiences, and don't be too hard on yourself whenever things get difficult. you're allowed to make mistakes, learn, and start again. what matters is that you keep moving forward at your own pace.
+
+i also hope that you never forget to take care of yourself. don't forget to give yourself enough time to rest, appreciate your little achievements, and celebrate even the smallest progress that you make. sana palagi mong piliin ang sarili mo whenever you need to, and never settle for less than what you deserve. i hope you'll always be surrounded by genuine people who will support you, understand you, appreciate you, and celebrate your wins just as much as you do.
+
+thank you for being you, and i hope you know how special you are in your own ways. i may have already said a lot of things in my first message, but that doesn't mean i have nothing more to wish for you. i still have so many good things i want life to give you, and i genuinely hope that one day, you'll look back at this chapter of your life and feel proud of everything you've overcome and accomplished.
+
+once again, happyyy hapyyyyy 18th birthday, babiiii kooo!! welcome to another chapter of your life! i hope this year treats you kindly and gives you countless reasons to smile. enjoy your day, make wonderful memories, and celebrate yourself because today is all about you. wishing you more birthdays to celebrate, more dreams to achieve, and more beautiful moments to experience. always remember that you deserve all the good things coming your way. have the happiest 18th birthday!!</div>
+</section>
+
+<section id="bouquet" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>A Bouquet for You 💐</h2>
+  <svg class="bouquet" viewBox="0 0 360 340" role="img" aria-label="A purple flower bouquet">
+    <path d="M180 155 L125 295 M180 155 L160 300 M180 155 L205 300 M180 155 L240 290 M180 155 L95 280" stroke="#6c9b73" stroke-width="5" fill="none"/>
+    <path d="M100 270 Q180 310 260 270 L235 330 Q180 345 125 330Z" fill="#c5a0e5" stroke="#9d76c5" stroke-width="3"/>
+    <g fill="#b58bd6" stroke="#8d65b4" stroke-width="1.5">
+      <g transform="translate(110 95)"><circle r="15" cy="-20"/><circle r="15" cx="19" cy="-6"/><circle r="15" cx="12" cy="17"/><circle r="15" cx="-12" cy="17"/><circle r="15" cx="-19" cy="-6"/><circle r="8" fill="#f8d77b"/></g>
+      <g transform="translate(180 65)"><circle r="17" cy="-22"/><circle r="17" cx="21" cy="-7"/><circle r="17" cx="13" cy="19"/><circle r="17" cx="-13" cy="19"/><circle r="17" cx="-21" cy="-7"/><circle r="9" fill="#f8d77b"/></g>
+      <g transform="translate(250 105)"><circle r="15" cy="-20"/><circle r="15" cx="19" cy="-6"/><circle r="15" cx="12" cy="17"/><circle r="15" cx="-12" cy="17"/><circle r="15" cx="-19" cy="-6"/><circle r="8" fill="#f8d77b"/></g>
+      <g transform="translate(145 155)"><circle r="14" cy="-18"/><circle r="14" cx="18" cy="-5"/><circle r="14" cx="11" cy="16"/><circle r="14" cx="-11" cy="16"/><circle r="14" cx="-18" cy="-5"/><circle r="7" fill="#f8d77b"/></g>
+      <g transform="translate(220 165)"><circle r="14" cy="-18"/><circle r="14" cx="18" cy="-5"/><circle r="14" cx="11" cy="16"/><circle r="14" cx="-11" cy="16"/><circle r="14" cx="-18" cy="-5"/><circle r="7" fill="#f8d77b"/></g>
+    </g>
+    <g fill="#6e9d78"><ellipse cx="137" cy="220" rx="12" ry="28" transform="rotate(-45 137 220)"/><ellipse cx="216" cy="230" rx="12" ry="30" transform="rotate(45 216 230)"/></g>
+    <text x="180" y="315" text-anchor="middle" fill="#fff" font-size="13">♡ iloveyou ♡</text>
+  </svg>
+  <p class="small-note">A little purple bouquet, just for you. ♡</p>
+</section>
+
+<section id="cake" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>Make a Birthday Wish! 🕯️</h2>
+  <div class="cake-area">
+    <div class="cake"><div class="candle"><div id="flame" class="flame"></div></div></div>
+    <p id="wishText">Close your eyes, make a wish, and tap the button, babyyy. 💜</p>
+    <button onclick="makeWish()">✨ Make a Wish</button>
+    <audio id="birthdayAudio" controls preload="none"><source src="music/happy_birthday.mp3" type="audio/mpeg"></audio>
+    <p class="small-note">Tap Play if the birthday song doesn't start automatically.</p>
+  </div>
+</section>
+
+<section id="video" class="panel">
+  <button class="secondary back" onclick="goHome()">← Back to Menu</button>
+  <h2>A Special Video for You 🎞️</h2>
+  <video id="videoPlayer" controls playsinline preload="metadata">
+    <source src="our_video.mp4" type="video/mp4">
+    Your browser does not support this video.
+  </video>
+  <div class="photo-controls"><button class="secondary" onclick="stopVideo()">■ Stop Video</button></div>
+</section>
+</main>
+<footer>Made with love, just for you. ♡</footer>
+<script>
+const sections=["home","letter","photos","birthday","bouquet","cake","video"];
+let photoIndex=1;
+function showSection(id){
+  stopAllMedia();
+  sections.forEach(s=>document.getElementById(s).classList.toggle("active",s===id));
+  if(id==="photos"){playAudio("memoryAudio");showPhoto();}
+  if(id==="cake"){playAudio("birthdayAudio");}
+  if(id==="video"){const v=document.getElementById("videoPlayer");v.play().catch(()=>{});}
+}
+function goHome(){stopAllMedia();showSection("home");}
+function playAudio(id){const a=document.getElementById(id);a.play().catch(()=>{});}
+function pauseAudio(id){document.getElementById(id).pause();}
+function stopAudio(id){const a=document.getElementById(id);a.pause();a.currentTime=0;}
+function stopVideo(){const v=document.getElementById("videoPlayer");v.pause();v.currentTime=0;}
+function stopAllMedia(){["memoryAudio","birthdayAudio"].forEach(stopAudio);stopVideo();}
+function showPhoto(){
+  const img=document.getElementById("photo");
+  img.onerror=()=>{img.alt="Photo not found. Please check the photos/photos folder and file names.";};
+  img.src=`photos/photos/${photoIndex===9?"9.gif":photoIndex+".jpg"}`;
+  document.getElementById("photoCount").textContent=`Memory ${photoIndex} of 33`;
+}
+function changePhoto(step){photoIndex=((photoIndex-1+step+33)%33)+1;showPhoto();}
+let touchStartX=0;
+document.getElementById("photo").addEventListener("touchstart",e=>touchStartX=e.changedTouches[0].screenX,{passive:true});
+document.getElementById("photo").addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-touchStartX;if(Math.abs(d)>45)changePhoto(d<0?1:-1);},{passive:true});
+function makeWish(){
+  document.getElementById("flame").classList.add("off");
+  document.getElementById("wishText").textContent="Your wish has been sent to the universe! Happy 18th birthday, babiiii! 💜✨";
+}
+</script>
+</body>
+</html>
