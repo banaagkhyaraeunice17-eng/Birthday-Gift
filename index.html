@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,12 +27,14 @@ h2{text-align:center;color:var(--deep);margin:4px 0 18px;font-size:25px}
 .back{margin-bottom:16px}
 .message{white-space:pre-wrap;line-height:1.75;font-size:15.5px;max-height:62vh;overflow:auto;padding:4px 3px}
 .photo-wrap{text-align:center}
-#photo{width:100%;max-height:58vh;object-fit:contain;border-radius:18px;background:#f8f2fc}
+.photo-frame{width:100%;padding:10px;background:#f8f2fc;border:1px solid #eadcf7;border-radius:20px}
+#photo{display:block;width:100%;max-height:58vh;min-height:220px;object-fit:contain;border-radius:18px;background:#f8f2fc;margin:0 auto}
 .photo-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .small-note{font:13px Arial,sans-serif;color:var(--muted);text-align:center}
 audio{width:100%;margin:12px 0}
-.bouquet{width:100%;height:340px;display:block;background:linear-gradient(#fffaff,#f7efff);border-radius:18px}
-#video{width:100%;border-radius:16px;background:#21172b;max-height:65vh}
+.bouquet{width:100%;height:auto;max-height:380px;display:block;background:linear-gradient(#fffaff,#f7efff);border-radius:18px}
+.video-container{width:100%;max-width:520px;margin:0 auto;padding:10px;background:#f7efff;border:1px solid #eadcf7;border-radius:20px;overflow:hidden}
+#videoPlayer{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;border-radius:14px;background:#21172b}
 .cake-area{text-align:center;padding:20px 0}
 .cake{position:relative;width:220px;height:130px;margin:55px auto 25px;background:#b58bd6;border-radius:18px 18px 24px 24px;box-shadow:inset 0 -14px #9c70c3}
 .cake:before{content:"";position:absolute;left:0;right:0;top:-14px;height:30px;border-radius:50%;background:#f7dff1}
@@ -47,8 +50,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 30px}
 <body>
 <header>
   <div class="ornament">✿ ♡ ✿</div>
-  <h1>A Little Lavender Birthday Surprise</h1>
-  <p>A little something made with love, just for you babyyy 💜</p>
+  <h1>A Little Birthday Surprise Babyyy</h1>
+  <p>I made this just for you babyyy 💜</p>
 </header>
 <main>
 <section id="home" class="panel active">
@@ -98,15 +101,19 @@ babyyy koo</div>
 
 <section id="photos" class="panel">
   <button class="secondary back" onclick="goHome()">← Back to Menu</button>
-  <h2>Our Photo Memories 📸</h2>
+  <h2>Our Photo 📸</h2>
   <div class="photo-wrap">
-    <img id="photo" src="photos/photos/1.jpg" alt="Our memory">
+    <div class="photo-frame">
+      <img id="photo" src="photos/1.jpg" alt="Our memory">
+    </div>
     <p id="photoCount" class="small-note">Memory 1 of 33</p>
     <div class="photo-controls">
       <button class="secondary" onclick="changePhoto(-1)">❮ Previous</button>
       <button class="secondary" onclick="changePhoto(1)">Next ❯</button>
     </div>
-    <audio id="memoryAudio" controls loop preload="none"><source src="music/song.mp3" type="audio/mpeg"></audio>
+    <audio id="memoryAudio" controls loop preload="none">
+      <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
     <div class="photo-controls">
       <button onclick="playAudio('memoryAudio')">▶ Play Song</button>
       <button class="secondary" onclick="pauseAudio('memoryAudio')">Ⅱ Pause Song</button>
@@ -136,7 +143,13 @@ once again, happyyy hapyyyyy 18th birthday, babiiii kooo!! welcome to another ch
   <button class="secondary back" onclick="goHome()">← Back to Menu</button>
   <h2>A Bouquet for You 💐</h2>
   <svg class="bouquet" viewBox="0 0 360 340" role="img" aria-label="A purple flower bouquet">
-    <path d="M180 155 L125 295 M180 155 L160 300 M180 155 L205 300 M180 155 L240 290 M180 155 L95 280" stroke="#6c9b73" stroke-width="5" fill="none"/>
+    <g stroke="#6c9b73" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M110 95 L130 280"/>
+      <path d="M180 65 L170 285"/>
+      <path d="M250 105 L220 280"/>
+      <path d="M145 155 L150 285"/>
+      <path d="M220 165 L205 285"/>
+    </g>
     <path d="M100 270 Q180 310 260 270 L235 330 Q180 345 125 330Z" fill="#c5a0e5" stroke="#9d76c5" stroke-width="3"/>
     <g fill="#b58bd6" stroke="#8d65b4" stroke-width="1.5">
       <g transform="translate(110 95)"><circle r="15" cy="-20"/><circle r="15" cx="19" cy="-6"/><circle r="15" cx="12" cy="17"/><circle r="15" cx="-12" cy="17"/><circle r="15" cx="-19" cy="-6"/><circle r="8" fill="#f8d77b"/></g>
@@ -148,7 +161,7 @@ once again, happyyy hapyyyyy 18th birthday, babiiii kooo!! welcome to another ch
     <g fill="#6e9d78"><ellipse cx="137" cy="220" rx="12" ry="28" transform="rotate(-45 137 220)"/><ellipse cx="216" cy="230" rx="12" ry="30" transform="rotate(45 216 230)"/></g>
     <text x="180" y="315" text-anchor="middle" fill="#fff" font-size="13">♡ iloveyou ♡</text>
   </svg>
-  <p class="small-note">A little purple bouquet, just for you. ♡</p>
+  <p class="small-note">Flowers for you, My loveee. ♡</p>
 </section>
 
 <section id="cake" class="panel">
@@ -157,8 +170,10 @@ once again, happyyy hapyyyyy 18th birthday, babiiii kooo!! welcome to another ch
   <div class="cake-area">
     <div class="cake"><div class="candle"><div id="flame" class="flame"></div></div></div>
     <p id="wishText">Close your eyes, make a wish, and tap the button, babyyy. 💜</p>
-    <button onclick="makeWish()">✨ Make a Wish</button>
-    <audio id="birthdayAudio" controls preload="none"><source src="music/happy_birthday.mp3" type="audio/mpeg"></audio>
+    <button onclick="makeWish()">✨ Blow Out the Candles ✨</button>
+    <audio id="birthdayAudio" controls preload="none">
+      <source src="music/happy_birthday.mp3" type="audio/mpeg">
+    </audio>
     <p class="small-note">Tap Play if the birthday song doesn't start automatically.</p>
   </div>
 </section>
@@ -166,43 +181,103 @@ once again, happyyy hapyyyyy 18th birthday, babiiii kooo!! welcome to another ch
 <section id="video" class="panel">
   <button class="secondary back" onclick="goHome()">← Back to Menu</button>
   <h2>A Special Video for You 🎞️</h2>
-  <video id="videoPlayer" controls playsinline preload="metadata">
-    <source src="our_video.mp4" type="video/mp4">
-    Your browser does not support this video.
-  </video>
-  <div class="photo-controls"><button class="secondary" onclick="stopVideo()">■ Stop Video</button></div>
+  <div class="video-container">
+    <video id="videoPlayer" controls playsinline preload="metadata">
+      <source src="our_video.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+  </div>
+  <div class="photo-controls">
+    <button class="secondary" onclick="stopVideo()">■ Stop Video</button>
+  </div>
 </section>
 </main>
 <footer>Made with love, just for you. ♡</footer>
+
 <script>
 const sections=["home","letter","photos","birthday","bouquet","cake","video"];
 let photoIndex=1;
+
 function showSection(id){
   stopAllMedia();
   sections.forEach(s=>document.getElementById(s).classList.toggle("active",s===id));
-  if(id==="photos"){playAudio("memoryAudio");showPhoto();}
-  if(id==="cake"){playAudio("birthdayAudio");}
-  if(id==="video"){const v=document.getElementById("videoPlayer");v.play().catch(()=>{});}
+
+  if(id==="photos"){
+    showPhoto();
+  }
+
+  if(id==="cake"){
+    playAudio("birthdayAudio");
+  }
 }
-function goHome(){stopAllMedia();showSection("home");}
-function playAudio(id){const a=document.getElementById(id);a.play().catch(()=>{});}
-function pauseAudio(id){document.getElementById(id).pause();}
-function stopAudio(id){const a=document.getElementById(id);a.pause();a.currentTime=0;}
-function stopVideo(){const v=document.getElementById("videoPlayer");v.pause();v.currentTime=0;}
-function stopAllMedia(){["memoryAudio","birthdayAudio"].forEach(stopAudio);stopVideo();}
+
+function goHome(){
+  stopAllMedia();
+  showSection("home");
+}
+
+function playAudio(id){
+  const a=document.getElementById(id);
+  a.play().catch(()=>{});
+}
+
+function pauseAudio(id){
+  document.getElementById(id).pause();
+}
+
+function stopAudio(id){
+  const a=document.getElementById(id);
+  a.pause();
+  a.currentTime=0;
+}
+
+function stopVideo(){
+  const v=document.getElementById("videoPlayer");
+  v.pause();
+  v.currentTime=0;
+}
+
+function stopAllMedia(){
+  ["memoryAudio","birthdayAudio"].forEach(stopAudio);
+  stopVideo();
+}
+
 function showPhoto(){
   const img=document.getElementById("photo");
-  img.onerror=()=>{img.alt="Photo not found. Please check the photos/photos folder and file names.";};
-  img.src=`photos/photos/${photoIndex===9?"9.gif":photoIndex+".jpg"}`;
-  document.getElementById("photoCount").textContent=`Memory ${photoIndex} of 33`;
+
+  img.onerror=()=>{
+    img.alt="Photo not found. Please check the file name.";
+  };
+
+  img.src=`photos/${photoIndex===9?"9.gif":photoIndex+".jpg"}`;
+
+  document.getElementById("photoCount").textContent=
+    `Memory ${photoIndex} of 33`;
 }
-function changePhoto(step){photoIndex=((photoIndex-1+step+33)%33)+1;showPhoto();}
+
+function changePhoto(step){
+  photoIndex=((photoIndex-1+step+33)%33)+1;
+  showPhoto();
+}
+
 let touchStartX=0;
-document.getElementById("photo").addEventListener("touchstart",e=>touchStartX=e.changedTouches[0].screenX,{passive:true});
-document.getElementById("photo").addEventListener("touchend",e=>{const d=e.changedTouches[0].screenX-touchStartX;if(Math.abs(d)>45)changePhoto(d<0?1:-1);},{passive:true});
+
+document.getElementById("photo").addEventListener("touchstart",e=>{
+  touchStartX=e.changedTouches[0].screenX;
+},{passive:true});
+
+document.getElementById("photo").addEventListener("touchend",e=>{
+  const difference=e.changedTouches[0].screenX-touchStartX;
+
+  if(Math.abs(difference)>45){
+    changePhoto(difference<0?1:-1);
+  }
+},{passive:true});
+
 function makeWish(){
   document.getElementById("flame").classList.add("off");
-  document.getElementById("wishText").textContent="Your wish has been sent to the universe! Happy 18th birthday, babiiii! 💜✨";
+  document.getElementById("wishText").textContent=
+    "Your wish has been sent to the universe! Happy 18th birthday, babiiii! 💜✨";
 }
 </script>
 </body>
